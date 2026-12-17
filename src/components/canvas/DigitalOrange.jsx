@@ -49,7 +49,18 @@ function makeFruit() {
   return [positions, colors, sizes].map(data => new Float32Array(data));
 }
 
+const burstDuration = 850;
+const burstPeak = 350;
+
+function burstAmount(elapsed) {
+  if (elapsed < 0 || elapsed >= burstDuration) return 0;
+  if (elapsed < burstPeak) return 1 - (1 - elapsed / burstPeak) ** 3;
+  return 1 - MathUtils.smoothstep(elapsed, burstPeak, burstDuration);
+}
+
 const vertexShader = `
+  attribute vec3 scatter;
+  uniform float burst;
   attribute float diameter;
   attribute vec3 tint;
   varying vec3 rgb;
@@ -63,6 +74,18 @@ const vertexShader = `
     float force = exp(-dot(offset, offset)*12.);
     p.xy += offset * radius * force * 0.95;
     float front = smoothstep(-1., 0., (p.z + 600.) / radius);
+    // Spread each point along its own arc, leaving the original geometry intact.
+    if (burst > 0.) {
+      float angle = scatter.x * burst;
+      float c = cos(angle), s = sin(angle);
+      vec2 radial = normalize(p.xy + vec2(0.001));
+      vec2 direction = mat2(c, s, -s, c) * radial;
+      float distanceOut = max(length(p.xy) / radius + 0.12, scatter.y);
+      p.xy = mix(p.xy, direction * radius * distanceOut, burst);
+      p.y -= radius * 0.18 * burst * (1. - burst);
+      p.z += scatter.z * radius * burst;
+      front = mix(front, 1., burst * 0.75);
+    }
     opacityFactor = front * front;
     rgb = tint * mix(0.13, 1., front) + force * vec3(.3,.21,.08);
     gl_PointSize = max(1., diameter * scalePx * (1. + force*.6));
@@ -79,15 +102,26 @@ const fragmentShader = `
   }
 `;
 
-function Fruit({ target, reduced }) {
+function Fruit({ target, reduced, burstStart }) {
   const fruit = useRef();
   const [positions, colors, sizes] = useMemo(makeFruit, []);
+  const scatter = useMemo(() => {
+    const data = new Float32Array(positions.length);
+    for (let i = 0; i < data.length; i += 3) {
+      data[i] = (Math.random() - 0.5) * 2.8;
+      data[i+1] = 0.45 + Math.random() * 1.35;
+      data[i+2] = Math.random() * 1.6 - 0.8;
+    }
+    return data;
+  }, [positions]);
   const uniforms = useMemo(() => ({
+    burst: { value: 0 },
     cursor: { value: new Vector2(4,4) }, scalePx: { value: 1 },
   }), []);
 
   useFrame(({ clock, size, gl }, delta) => {
     const t = reduced ? 0 : clock.elapsedTime;
+    uniforms.burst.value = reduced ? 0 : burstAmount(performance.now() - burstStart.current);
     const pointer = target.current;
     const active = !reduced && pointer.lengthSq() < 9;
     const group = fruit.current;
@@ -104,6 +138,7 @@ function Fruit({ target, reduced }) {
   return (
     <points ref={fruit} frustumCulled={false}>
       <bufferGeometry>
+        <bufferAttribute attach="attributes-scatter" args={[scatter, 3]} />
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
         <bufferAttribute attach="attributes-tint" args={[colors, 3]} />
         <bufferAttribute attach="attributes-diameter" args={[sizes, 1]} />
@@ -117,6 +152,7 @@ function Fruit({ target, reduced }) {
 export default function DigitalOrange() {
   const target = useRef(new Vector2(4,4));
   const container = useRef();
+  const burstStart = useRef(-Infinity);
   const reduced = useReducedMotion();
   const [visible, setVisible] = useState(true);
   useEffect(() => {
@@ -125,7 +161,13 @@ export default function DigitalOrange() {
     return () => observer.disconnect();
   }, []);
 
+  function explode() {
+    const now = performance.now();
+    if (!reduced && now - burstStart.current >= burstDuration) burstStart.current = now;
+  }
+
   function move(event) {
+    if (reduced || event.pointerType === 'touch') return;
     const box = event.currentTarget.getBoundingClientRect();
     const scale = 3.1 / Math.min(box.width, box.height);
     target.current.set((event.clientX-box.left-box.width/2)*scale,
@@ -133,11 +175,20 @@ export default function DigitalOrange() {
   }
 
   return (
-    <div ref={container} className="orange-art" aria-hidden="true"
+    <div ref={container} className="orange-art"
+      role={reduced ? undefined : 'button'} tabIndex={reduced ? undefined : 0}
+      aria-label={reduced ? undefined : 'Burst the orange into particles'}
+      onClick={explode}
+      onKeyDown={event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (!event.repeat) explode();
+        }
+      }}
       onPointerMove={move} onPointerLeave={() => target.current.set(4,4)}>
       <Canvas orthographic camera={{ position: [0,0,600], near: 1, far: 1200 }}
         dpr={[1, 1.75]} frameloop={visible && !reduced ? 'always' : 'demand'}>
-        <Fruit target={target} reduced={reduced} />
+        <Fruit burstStart={burstStart} target={target} reduced={reduced} />
       </Canvas>
     </div>
   );

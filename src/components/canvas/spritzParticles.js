@@ -5,18 +5,19 @@ const gold = [255, 193, 66];
 const surface = 76;
 
 export function makeGlass() {
-  const positions = [], colors = [], sizes = [];
-  function dot(x, y, z, color, size, opacity = 1) {
+  const positions = [], colors = [], sizes = [], phases = [];
+  function dot(x, y, z, color, size, opacity = 1, liquid = false) {
     positions.push(x, y, z);
     colors.push(...color.map(c => c / 255), opacity);
     sizes.push(size);
+    phases.push(liquid ? 1 + random()*full : 0);
   }
 
-  function ring(y, radius, color, size, opacity = 1) {
+  function ring(y, radius, color, size, opacity = 1, liquid = false) {
     const count = Math.ceil(radius * 3);
     for (let i = 0; i < count; i++) {
       const a = full * i / count;
-      dot(radius*cos(a), y, radius*sin(a), color, size, opacity);
+      dot(radius*cos(a), y, radius*sin(a), color, size, opacity, liquid);
     }
   }
 
@@ -34,14 +35,14 @@ export function makeGlass() {
       if (filled) {
         const heat = random() * 0.45 + (y+58)/270;
         dot((r-4)*x, y + random(), (r-4)*z,
-          [255, 56 + heat*115, 12 + heat*28], 1.4 + random()*1.65, z > 0 ? 0.9 : 0.38);
+          [255, 56 + heat*115, 12 + heat*28], 1.4 + random()*1.65, 0.9, true);
       }
     }
   }
   ring(131, 105, glass, 2.6);
   ring(127, 106, glass, 1.4, 0.6);
-  ring(surface, 116, gold, 3);
-  for (let r = 2; r < 116; r += 3) ring(surface, r, gold, 1.9, 0.6);
+  ring(surface, 116, gold, 3, 1, true);
+  for (let r = 2; r < 116; r += 3) ring(surface, r, gold, 1.9, 0.6, true);
   for (let y = -194; y <= -55; y += 2) {
     const radius = 4 + 14*Math.exp((y+55)/7) + 28*Math.exp((-194-y)/5);
     ring(y, radius, glass, 1.65, 0.62);
@@ -70,7 +71,7 @@ export function makeGlass() {
         pith ? glass : [255, 101 + random()*83, 22], 2.3);
     }
   }
-  return [positions, colors, sizes].map(values => new Float32Array(values));
+  return [positions, colors, sizes, phases].map(values => new Float32Array(values));
 }
 
 export function makeFizz() {
@@ -107,5 +108,5 @@ export function makeFizz() {
     }
   }
   update(0);
-  return { positions, colors, sizes, update };
+  return { positions, colors, sizes, phases: new Float32Array(count), update };
 }
