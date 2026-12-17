@@ -16,10 +16,10 @@ const SocialCard = ({ index, link, name, icon }) => (
       <div className='flex justify-between items-center gap-1'>
         <div className='flex-1 flex flex-col'>
           <p className='text-white font-medium text-[16px]'>
-            <span className='blue-text-gradient'>@</span> {name}
+            <span className='text-accent'>@</span> {name}
           </p>
         </div>
-        <FontAwesomeIcon size='2x' icon={icon} />
+        <FontAwesomeIcon className="text-accent-light" size='2x' icon={icon} />
       </div>
     </div>
   </motion.div>

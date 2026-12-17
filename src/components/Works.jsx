@@ -34,7 +34,7 @@ const ProjectCard = ({ index, name, description, tags, image }) => {
           {tags.map((tag) => (
             <p
               key={`${name}-${tag.name}`}
-              className={`text-[14px] ${tag.color}`}
+              className='text-[14px] text-accent-light'
             >
               #{tag.name}
             </p>
