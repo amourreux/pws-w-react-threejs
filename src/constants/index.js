@@ -234,15 +234,12 @@ const projects = [
     tags: [
       {
         name: 'Unity',
-        color: 'blue-text-gradient',
       },
       {
         name: 'C#',
-        color: 'green-text-gradient',
       },
       {
         name: 'photoshop',
-        color: 'pink-text-gradient',
       },
     ],
     image: project_kws,
@@ -255,15 +252,12 @@ const projects = [
     tags: [
       {
         name: 'angular2+',
-        color: 'blue-text-gradient',
       },
       {
         name: 'react-native',
-        color: 'green-text-gradient',
       },
       {
         name: 'ios & android',
-        color: 'pink-text-gradient',
       },
     ],
     image: project_evital,
@@ -276,15 +270,12 @@ const projects = [
     tags: [
       {
         name: 'react',
-        color: 'blue-text-gradient',
       },
       {
         name: 'mongodb',
-        color: 'green-text-gradient',
       },
       {
         name: 'IOT',
-        color: 'pink-text-gradient',
       },
     ],
     image: project_cowmon,
@@ -297,15 +288,12 @@ const projects = [
     tags: [
       {
         name: 'laravel',
-        color: 'orange-text-gradient',
       },
       {
         name: 'vue',
-        color: 'green-text-gradient',
       },
       {
         name: 'php',
-        color: 'orange-text-gradient',
       },
     ],
     image: project_icon,

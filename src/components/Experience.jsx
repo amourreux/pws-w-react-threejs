@@ -16,12 +16,13 @@ const ExperienceCard = ({ experience }) => {
   return (
     <VerticalTimelineElement
       contentStyle={{
-        background: '#1d1836',
+        background: 'var(--surface)',
+        boxShadow: '0 2px 0 var(--accent)',
         color: '#fff',
       }}
-      contentArrowStyle={{ borderRight: '7px solid  #232631' }}
+      contentArrowStyle={{ borderRight: '7px solid var(--surface)' }}
       date={experience.date}
-      iconStyle={{ background: experience.iconBg }}
+      iconStyle={{ background: experience.iconBg, boxShadow: '0 0 0 3px var(--accent)' }}
       icon={
         <div className='flex justify-center items-center w-full h-full'>
           <img
@@ -35,7 +36,7 @@ const ExperienceCard = ({ experience }) => {
       <div>
         <h3 className='text-white text-[24px] font-bold'>{experience.title}</h3>
         <p
-          className='text-secondary text-[16px] font-semibold'
+          className='text-accent-light text-[16px] font-semibold'
           style={{ margin: 0 }}
         >
           {experience.company_name}
@@ -69,7 +70,7 @@ const Experience = () => {
       </motion.div>
 
       <div className='mt-20 flex flex-col'>
-        <VerticalTimeline>
+        <VerticalTimeline lineColor="var(--accent)">
           {experiences.map((experience, index) => (
             <ExperienceCard
               key={`experience-${index}`}

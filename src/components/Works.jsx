@@ -1,5 +1,5 @@
 import React from 'react';
-import Tilt from 'react-tilt';
+import { Tilt } from 'react-tilt';
 import { motion } from 'framer-motion';
 import { styles } from '../styles';
 import { SectionWrapper } from '../hoc';
@@ -34,7 +34,7 @@ const ProjectCard = ({ index, name, description, tags, image }) => {
           {tags.map((tag) => (
             <p
               key={`${name}-${tag.name}`}
-              className={`text-[14px] ${tag.color}`}
+              className='text-[14px] text-accent-light'
             >
               #{tag.name}
             </p>

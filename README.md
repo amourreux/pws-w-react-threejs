@@ -1,7 +1,20 @@
-### my personal web site www.emreportakal.com
+# [Emre Portakal](https://www.emreportakal.com)
 
-- react, vite, three.js, tailwind
+Personal portfolio built with React, Vite, Three.js and Tailwind CSS.
 
-## how to build 
+## Local development
 
-`npm install --legacy-peer-deps`
+Use Node.js 22.12+ or 24 LTS. Tested with Node.js 22.23.3.
+
+```sh
+npm ci
+npm run dev
+```
+
+## Security check and production build
+
+```sh
+npm audit
+npm run build
+npm run preview
+```

@@ -14,7 +14,7 @@ const App = () => {
   return (
     <BrowserRouter>
       <div className='relative z-0 bg-primary'>
-        <div className='bg-["#f272c8"] bg-cover bg-no-repeat bg-center'>
+        <div className='bg-primary'>
           <Navbar />
           <Hero />
         </div>
