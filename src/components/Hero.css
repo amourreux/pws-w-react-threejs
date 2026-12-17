@@ -6,11 +6,12 @@
   max-width: 1440px;
   margin: auto;
   min-height: 100svh;
-  padding: 76px 0 24px 6%;
+  padding: 76px 0 24px;
   display: grid;
-  grid-template-columns: 43% 57%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
 }
+.orange-copy { text-align: center; }
 .orange-role {
   color: var(--accent-light);
   text-transform: uppercase;
@@ -53,7 +54,6 @@
     padding: 100px 0 16px;
     align-content: center;
   }
-  .orange-copy { text-align: center; }
   .orange-copy h1 { font-size: 12vw; margin: 12px 0; }
   .orange-copy a { margin-top: 18px; padding: 8px 18px; font-size: 14px; }
   .orange-art { height: min(100vw, 52svh); }

@@ -13,8 +13,8 @@ const SocialCard = ({ index, link, name, icon }) => (
     onClick={() => window.open(link, '_blank')}
   >
     <div className='mt-1 '>
-      <div className='flex justify-between items-center gap-1'>
-        <div className='flex-1 flex flex-col'>
+      <div className='flex justify-center items-center gap-4'>
+        <div className='flex flex-col'>
           <p className='text-white font-medium text-[16px]'>
             <span className='text-accent'>@</span> {name}
           </p>
@@ -35,7 +35,7 @@ const SocialsSection = () => (
         <h2 className={styles.sectionHeadText}>Social Profiles.</h2>
       </motion.div>
     </div>
-    <div className={`-mt-20 pb-14 ${styles.paddingX} flex flex-wrap gap-7`}>
+    <div className={`-mt-20 pb-14 ${styles.paddingX} flex flex-wrap justify-center gap-7`}>
       {socials.map((social, index) => (
         <SocialCard key={social.name} index={index} {...social} />
       ))}

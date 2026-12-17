@@ -45,18 +45,13 @@ const About = () => {
 
       <motion.p
         variants={fadeIn('', '', 0.1, 1)}
-        className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
+        className='mt-4 mx-auto text-secondary text-[17px] max-w-2xl leading-[30px]'
       >
-        I am proficient in working with a wide range of technologies, including
-        both front-end and back-end development as well as mobile development.
-        Specifically, this means that I am experienced in working with
-        databases, web services, frontend and backend frameworks, and various
-        other aspects that bridge the gap between them. Moreover, I have even
-        ventured into the realms of 3D mobile game development and 3D model
-        designing, showcasing my diverse skill set in these areas.
+        I build web and mobile apps, from user interfaces to APIs and databases.
+        I also create 3D models and mobile games.
       </motion.p>
 
-      <div className='mt-20 flex flex-wrap gap-10'>
+      <div className='mt-20 flex flex-wrap justify-center gap-10'>
         {services.map((service, index) => (
           <ServiceCard key={service.title} index={index} {...service} />
         ))}

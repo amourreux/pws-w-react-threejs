@@ -32,7 +32,7 @@ const Navbar = () => {
         scrolled ? 'bg-primary' : 'bg-transparent'
       }`}
     >
-      <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
+      <div className='w-full flex justify-center gap-8 lg:gap-16 items-center max-w-7xl mx-auto'>
         <Link
           to='/'
           className='flex items-center gap-2'
@@ -48,7 +48,7 @@ const Navbar = () => {
           />
           <p className='text-white text-[18px] font-bold cursor-pointer flex '>
             Emre Portakal&nbsp;
-            <span className='sm:block hidden'> | Computer Engineer</span>
+            <span className='lg:block hidden'> | Computer Engineer</span>
           </p>
         </Link>
 
@@ -66,7 +66,7 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
+        <div className='sm:hidden relative flex items-center'>
           <img
             src={toggle ? close : menu}
             alt='menu'
@@ -77,9 +77,9 @@ const Navbar = () => {
           <div
             className={`${
               !toggle ? 'hidden' : 'flex'
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
+            } p-6 black-gradient absolute top-full right-0 my-2 min-w-[140px] z-10 rounded-xl`}
           >
-            <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
+            <ul className='list-none flex justify-center items-center flex-1 flex-col gap-4'>
               {navLinks.map((nav) => (
                 <li
                   key={nav.id}

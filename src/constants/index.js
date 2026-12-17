@@ -61,9 +61,8 @@ const experiences = [
     iconBg: '#fff',
     date: 'March 2024 - Present',
     points: [
-      "Riyad Bank - Mobile Application",
-      "Metlife Gulf - Mobile Application",
-      "Commencis AI Assitant - Web Application & Tools"
+      'Mobile apps for Riyad Bank and MetLife Gulf',
+      'Commencis AI Assistant web app and tools',
     ],
   },
   {
@@ -73,9 +72,8 @@ const experiences = [
     iconBg: '#fff',
     date: 'August 2023 - February 2024',
     points: [
-      'technical leadership within their team.',
-      'mentoring junior engineers, providing technical guidance on projects, and helping to set technical direction for the organization.',
-      'deeply involved in technical work. This could include designing and implementing complex systems, writing code, conducting performance analysis, or troubleshooting technical issues.'
+      'Set technical direction and mentored junior engineers.',
+      'Designed systems and diagnosed performance issues.',
     ],
   },
   {
@@ -85,11 +83,8 @@ const experiences = [
     iconBg: '#000',
     date: 'August 2021 - August 2023',
     points: [
-      'Developing and maintaining web applications using Laravel, Vue.js and other related technologies.',
-      'Developing and maintaining mobile applications using iOS, android, react-native and other related technologies.',
-      'Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.',
-      'Implementing responsive design and ensuring cross-browser compatibility.',
-      'Participating in code reviews and providing constructive feedback to other developers.',
+      'Maintained Laravel and Vue.js web apps and React Native mobile apps.',
+      'Reviewed code and improved browser compatibility.',
     ],
   },
   {
@@ -99,13 +94,8 @@ const experiences = [
     iconBg: '#fff',
     date: 'August 2022 - Feb 2023',
     points: [
-      'Lead and Worked as Senior Frontend Developer at Eczacıbaşı Evital cross platform health application. https://evital.com.tr/',
-      'Developing and maintaining evital.com.tr web applications using Angular2+ and other related technologies.',
-      'Developing and maintaining evital mobile applications using iOS, android, react-native and other related technologies.',
-      'Coordinated a major refactor targeted towards app optimization and performance resulting in a smoother user experience and accomplished by eliminating redundant re-renders and API calls by over 50%.',
-      'Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.',
-      'Implementing responsive design and ensuring cross-browser compatibility.',
-      'Participating in code reviews and providing constructive feedback to other developers.',
+      'Led frontend development for Evital’s Angular and React Native apps.',
+      'Led a refactor that cut redundant re-renders and API calls by over 50%.',
     ],
   },
   {
@@ -115,10 +105,8 @@ const experiences = [
     iconBg: '#fff',
     date: 'Jan 2022 - Jun 2022',
     points: [
-      'Developing and maintaining web applications using React, Next and other related technologies.',
-      'ollaborating with cross-functional teams including designers, and other developers to create high-quality products.',
-      'Implementing responsive design and ensuring cross-browser compatibility.',
-      'web3, React.js, next.js, node.js, solidity, GraphQL, ERC721, ERC20, vercel, sass, css, javascript, typescript',
+      'Built responsive Web3 apps with React and Next.js.',
+      'Worked with Solidity, GraphQL, ERC-721 and ERC-20.',
     ],
   },
   {
@@ -128,10 +116,7 @@ const experiences = [
     iconBg: '#444',
     date: 'Aug 2021 - Jan 2022',
     points: [
-      'Developing and maintaining web applications using React.js and other related technologies.',
-      'Developing and maintaining applications using react-native and other related technologies.',
-      'Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.',
-      'Participating in code reviews and providing constructive feedback to other developers.',
+      'Built web and mobile apps with React and React Native.',
     ],
   },
   {
@@ -141,11 +126,8 @@ const experiences = [
     iconBg: '#000',
     date: 'Jun 2017 - Aug 2021',
     points: [
-      'Developing and maintaining web applications using Laravel, Vue.js and other related technologies.',
-      'Developing and maintaining mobile applications using iOS, android, react-native and other related technologies.',
-      'Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.',
-      'Implementing responsive design and ensuring cross-browser compatibility.',
-      'Participating in code reviews and providing constructive feedback to other developers.',
+      'Built responsive web apps with Laravel and Vue.js.',
+      'Developed React Native apps for iOS and Android.',
     ],
   },
   {
@@ -155,10 +137,7 @@ const experiences = [
     iconBg: '#262858',
     date: 'Jun 2013 - May 2017',
     points: [
-      'Developing and maintaining applications using iOS, Android and react-native and other related technologies.',
-      'Developing and maintaining web applications using Angular.js and other related technologies.',
-      'Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.',
-      'Participating in code reviews and providing constructive feedback to other developers.',
+      'Developed AngularJS web apps and mobile apps for iOS and Android.',
     ],
   },
   {
@@ -168,9 +147,8 @@ const experiences = [
     iconBg: '#555',
     date: 'Feb 2012 - Feb 2013',
     points: [
-      'Developing and maintaining web applications using ASP.net and other related technologies.',
-      'Developing and maintaining windows form applications using ASP.net and other related technologies.',
-      'Developing and maintaining mobile applications using iOS & Android and other related technologies.',
+      'Built ASP.NET web apps and Windows Forms desktop apps.',
+      'Developed iOS and Android apps.',
     ],
   },
   {
