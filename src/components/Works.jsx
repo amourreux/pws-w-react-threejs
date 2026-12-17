@@ -17,11 +17,15 @@ const ProjectCard = ({ index, name, description, tags, image }) => {
         }}
         className='bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full'
       >
-        <div className='relative w-full h-[230px]'>
+        <div className='group relative isolate w-full h-[230px] overflow-hidden rounded-2xl bg-white'>
           <img
             src={image}
             alt='project_image'
-            className='w-full h-full object-cover rounded-2xl'
+            className='w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-300 motion-reduce:transition-none'
+          />
+          <div
+            aria-hidden="true"
+            className='pointer-events-none absolute inset-0 bg-accent mix-blend-screen transition-opacity duration-300 group-hover:opacity-0 motion-reduce:transition-none'
           />
         </div>
 
@@ -30,7 +34,7 @@ const ProjectCard = ({ index, name, description, tags, image }) => {
           <p className='mt-2 text-secondary text-[14px]'>{description}</p>
         </div>
 
-        <div className='mt-4 flex flex-wrap gap-2'>
+        <div className='mt-4 flex flex-wrap justify-center gap-2'>
           {tags.map((tag) => (
             <p
               key={`${name}-${tag.name}`}
@@ -53,7 +57,7 @@ const Works = () => {
         <h2 className={`${styles.sectionHeadText}`}>Projects.</h2>
       </motion.div>
 
-      <div className='w-full flex'>
+      <div className='w-full flex justify-center'>
         <motion.p
           variants={fadeIn('', '', 0.1, 1)}
           className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
@@ -63,7 +67,7 @@ const Works = () => {
         </motion.p>
       </div>
 
-      <div className='mt-20 flex flex-wrap gap-7'>
+      <div className='mt-20 flex flex-wrap justify-center gap-7'>
         {projects.map((project, index) => (
           <ProjectCard key={`project-${index}`} index={index} {...project} />
         ))}
