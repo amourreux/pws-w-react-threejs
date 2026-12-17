@@ -58,3 +58,8 @@
   .orange-copy a { margin-top: 18px; padding: 8px 18px; font-size: 14px; }
   .orange-art { height: min(100vw, 52svh); }
 }
+.orange-art[role="button"] { cursor: pointer; }
+.orange-art:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: -4px;
+}
