@@ -1,8 +1,4 @@
 import {
-  mobile,
-  backend,
-  creator,
-  web,
   logo_serenas,
   logo_evital,
   logo_avax,
@@ -15,7 +11,6 @@ import {
   project_evital,
   project_cowmon,
   project_icon,
-  project_kws,
 } from '../assets';
 import { faGithub, faInstagram, faFacebook, faStackOverflow, faStrava, faLinkedin, faYoutube,faGoodreads } from "@fortawesome/free-brands-svg-icons";
 
@@ -29,37 +24,26 @@ export const navLinks = [
     title: 'Work',
   },
   {
-    id: 'contact',
-    title: 'Contact',
-  },
-];
-
-const services = [
-  {
-    title: 'Frontend Web Developer',
-    icon: web,
-  },
-  {
-    title: 'React Native & Mobile Developer',
-    icon: mobile,
-  },
-  {
-    title: 'Backend Developer',
-    icon: backend,
-  },
-  {
-    title: 'Game Developer',
-    icon: creator,
+    id: 'projects',
+    title: 'Projects',
   },
 ];
 
 const experiences = [
   {
+    title: 'Staff Software Engineer',
+    company_name: 'Commencis',
+    icon: logo_commencis,
+    iconBg: '#fff',
+    date: '2025 – Present',
+    points: ['Promoted from Senior Full Stack Engineer.'],
+  },
+  {
     title: 'Senior Full Stack Engineer',
     company_name: 'Commencis',
     icon: logo_commencis,
     iconBg: '#fff',
-    date: 'March 2024 - Present',
+    date: 'March 2024 – 2025',
     points: [
       'Mobile apps for Riyad Bank and MetLife Gulf',
       'Commencis AI Assistant web app and tools',
@@ -204,79 +188,46 @@ const socials = [
   }
 ];
 
-const projects = [
+export const personalProjects = [
   {
-    name: 'Karagöz ve Hacivat Sahnesi',
-    description:
-      'A mobile application for traditional Shadow Scene Simulator',
-    tags: [
-      {
-        name: 'Unity',
-      },
-      {
-        name: 'C#',
-      },
-      {
-        name: 'photoshop',
-      },
-    ],
-    image: project_kws,
-    source_code_link: 'https://play.google.com/store/apps/details?id=com.emreportakal.karagozvehacivat.sahne',
+    name: 'Karagöz & Hacivat',
+    description: 'Take the stage and control both puppets in a mobile version of traditional Turkish shadow theater.',
+    image: '/projects/karagoz.png',
+    url: 'https://karagoz.emreportakal.com/',
   },
   {
-    name: 'evital',
-    description:
-      'Web and mobile based platform that allows users to search, book, doctor, providing a convenient and efficient solution for health needs.',
-    tags: [
-      {
-        name: 'angular2+',
-      },
-      {
-        name: 'react-native',
-      },
-      {
-        name: 'ios & android',
-      },
-    ],
-    image: project_evital,
-    source_code_link: 'https://evital.com.tr',
+    name: 'Cenknâme',
+    description: 'Join Battal Gazi in a mobile adventure inspired by Ottoman miniature paintings.',
+    image: '/projects/cenkname.png',
+    url: 'https://cenkname.emreportakal.com/',
   },
   {
-    name: 'cowmon',
-    description:
-      'Web application that enables users to manage cow farms using smart IOT devices.',
-    tags: [
-      {
-        name: 'react',
-      },
-      {
-        name: 'mongodb',
-      },
-      {
-        name: 'IOT',
-      },
-    ],
-    image: project_cowmon,
-    source_code_link: 'http://cowmon.com/',
-  },
-  {
-    name: 'Icon 360',
-    description:
-      "A comprehensive budget and offer creator platform that allows users to manage personal, project, budget and offer. Tailored to cliens needs. Using as United Nation's organization bugget management system.",
-    tags: [
-      {
-        name: 'laravel',
-      },
-      {
-        name: 'vue',
-      },
-      {
-        name: 'php',
-      },
-    ],
-    image: project_icon,
-    source_code_link: 'https://github.com/',
+    name: 'Exiled: The Ascent',
+    description: 'Guide a fallen angel through the seven deadly sins in a bullet hell game drawn in ink.',
+    image: '/projects/exiledthegame.png',
+    url: 'https://exiledthegame.emreportakal.com/',
   },
 ];
 
-export { services, experiences, projects, socials };
+export const contributions = [
+  {
+    name: 'Evital',
+    description: 'A web and mobile platform for finding doctors and booking appointments.',
+    image: project_evital,
+    tags: ['Angular', 'React Native', 'iOS', 'Android'],
+  },
+  {
+    name: 'Cowmon',
+    description: 'A web app that helps farmers monitor their herds using connected devices.',
+    image: project_cowmon,
+    tags: ['React', 'MongoDB', 'IoT'],
+  },
+  {
+    name: 'Icon 360',
+    description: 'A platform for managing project budgets, proposals and staffing.',
+    image: project_icon,
+    tags: ['Laravel', 'Vue', 'PHP'],
+  },
+];
+
+export { experiences, socials };

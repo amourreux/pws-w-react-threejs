@@ -71,7 +71,7 @@ const Experience = () => {
       </motion.div>
 
       <div className='mt-20 flex flex-col'>
-        <VerticalTimeline lineColor="var(--accent)">
+        <VerticalTimeline animate={false} lineColor="var(--accent)">
           {experiences.map((experience, index) => (
             <ExperienceCard
               key={`experience-${index}`}
