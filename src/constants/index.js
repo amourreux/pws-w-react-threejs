@@ -211,6 +211,20 @@ export const personalProjects = [
 
 export const contributions = [
   {
+    name: 'Riyad Bank App',
+    description: 'Riyad Bank customers can manage accounts, transfer money and track spending on their phones.',
+    image: '/projects/riyad.jpg',
+    url: 'https://apps.apple.com/sa/app/riyad-bank-app/id6451439906',
+    tags: ['Mobile', 'Banking'],
+  },
+  {
+    name: 'myMetLife Gulf Middle East',
+    description: 'MetLife policyholders can review their coverage, pay premiums and access insurance documents on the go.',
+    image: '/projects/metlife.jpg',
+    url: 'https://apps.apple.com/us/app/mymetlife-gulf-middle-east/id1185363338',
+    tags: ['Mobile', 'Insurance'],
+  },
+  {
     name: 'Evital',
     description: 'A web and mobile platform for finding doctors and booking appointments.',
     image: project_evital,
