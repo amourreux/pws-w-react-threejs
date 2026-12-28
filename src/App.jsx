@@ -1,12 +1,11 @@
+import DigitalOrange from './components/canvas/DigitalOrange';
 import { BrowserRouter } from 'react-router-dom';
 import {
   About,
-  Contact,
   Experience,
   Hero,
   Navbar,
   Works,
-  StarsCanvas,
   SocialSection,
 } from './components';
 
@@ -21,12 +20,10 @@ const App = () => {
         <About />
         <Experience />
         <Works />
-        {/* <Tech /> */}
         <SocialSection />
-        <div className='relative z-0'>
-          <Contact />
-          <StarsCanvas />
-        </div>
+        <footer className="mx-auto max-w-lg">
+          <DigitalOrange />
+        </footer>
       </div>
     </BrowserRouter>
   );

@@ -1,4 +1,4 @@
-import DigitalOrange from './canvas/DigitalOrange';
+import Spritz from './canvas/Spritz';
 import './Hero.css';
 
 export default function Hero() {
@@ -6,12 +6,12 @@ export default function Hero() {
     <section className="orange-hero">
       <div className="orange-layout">
         <div className="orange-copy">
-          <p className="orange-role">Senior Full Stack Engineer</p>
+          <p className="orange-role">Staff Software Engineer</p>
           <h1>Hi, I’m <span>Emre</span>.</h1>
           <p className="orange-summary">I build web applications, mobile apps<br /> and games.</p>
           <a href="#about">About me <span aria-hidden="true">↓</span></a>
         </div>
-        <DigitalOrange />
+        <div className="orange-art relative"><Spritz /></div>
       </div>
     </section>
   );
