@@ -17,12 +17,15 @@ const App = () => {
           <Navbar />
           <Hero />
         </div>
+        <Works />
         <About />
         <Experience />
-        <Works />
         <SocialSection />
         <footer className="mx-auto max-w-lg">
           <DigitalOrange />
+          <p className="px-4 py-6 text-center text-sm text-secondary">
+            © {new Date().getFullYear()} Emre Portakal. All rights reserved.
+          </p>
         </footer>
       </div>
     </BrowserRouter>
