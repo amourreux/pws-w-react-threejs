@@ -9,7 +9,7 @@ export default function Hero() {
           <p className="orange-role">Staff Software Engineer</p>
           <h1>Hi, I’m <span>Emre</span>.</h1>
           <p className="orange-summary">I build web applications, mobile apps<br /> and games.</p>
-          <a href="#projects">View projects <span aria-hidden="true">↓</span></a>
+          <a href="#about">About me <span aria-hidden="true">↓</span></a>
         </div>
         <div className="orange-art relative"><Spritz /></div>
       </div>

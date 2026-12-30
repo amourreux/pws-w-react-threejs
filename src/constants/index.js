@@ -16,12 +16,12 @@ import { faGithub, faInstagram, faFacebook, faStackOverflow, faStrava, faLinkedi
 
 export const navLinks = [
   {
-    id: 'projects',
-    title: 'Projects',
-  },
-  {
     id: 'about',
     title: 'About',
+  },
+  {
+    id: 'projects',
+    title: 'Projects',
   },
   {
     id: 'work',
