@@ -16,16 +16,16 @@ import { faGithub, faInstagram, faFacebook, faStackOverflow, faStrava, faLinkedi
 
 export const navLinks = [
   {
+    id: 'projects',
+    title: 'Projects',
+  },
+  {
     id: 'about',
     title: 'About',
   },
   {
     id: 'work',
     title: 'Work',
-  },
-  {
-    id: 'projects',
-    title: 'Projects',
   },
 ];
 
@@ -189,6 +189,12 @@ const socials = [
 ];
 
 export const personalProjects = [
+  {
+    name: 'Others Within',
+    description: 'A black-and-white puzzle platformer about staying close to someone without losing yourself.',
+    image: '/projects/otherswithin.jpg',
+    url: 'https://otherswithin.emreportakal.com/',
+  },
   {
     name: 'Karagöz & Hacivat',
     description: 'Take the stage and control both puppets in a mobile version of traditional Turkish shadow theater.',
