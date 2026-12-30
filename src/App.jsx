@@ -1,3 +1,4 @@
+import ParticleField from './components/ParticleField';
 import DigitalOrange from './components/canvas/DigitalOrange';
 import { BrowserRouter } from 'react-router-dom';
 import {
@@ -13,12 +14,11 @@ const App = () => {
   return (
     <BrowserRouter>
       <div className='relative z-0 bg-primary'>
-        <div className='bg-primary'>
-          <Navbar />
-          <Hero />
-        </div>
-        <Works />
+        <ParticleField />
+        <Navbar />
+        <Hero />
         <About />
+        <Works />
         <Experience />
         <SocialSection />
         <footer className="mx-auto max-w-lg">
