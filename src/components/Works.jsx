@@ -1,79 +1,47 @@
-import React from 'react';
-import { Tilt } from 'react-tilt';
-import { motion } from 'framer-motion';
 import { styles } from '../styles';
 import { SectionWrapper } from '../hoc';
-import { projects } from '../constants';
-import { fadeIn, textVariant } from '../utils/motion';
+import { contributions, personalProjects } from '../constants';
 
-const ProjectCard = ({ index, name, description, tags, image }) => {
+function ProjectCard({ name, description, image, tags, url }) {
+  const Card = url ? 'a' : 'article';
   return (
-    <motion.div variants={fadeIn('up', 'spring', index * 0.5, 0.75)}>
-      <Tilt
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className='bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full'
-      >
-        <div className='group relative isolate w-full h-[230px] overflow-hidden rounded-2xl bg-white'>
-          <img
-            src={image}
-            alt='project_image'
-            className='w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-300 motion-reduce:transition-none'
-          />
-          <div
-            aria-hidden="true"
-            className='pointer-events-none absolute inset-0 bg-accent mix-blend-screen transition-opacity duration-300 group-hover:opacity-0 motion-reduce:transition-none'
-          />
-        </div>
-
-        <div className='mt-5'>
-          <h3 className='text-white font-bold text-[24px]'>{name}</h3>
-          <p className='mt-2 text-secondary text-[14px]'>{description}</p>
-        </div>
-
-        <div className='mt-4 flex flex-wrap justify-center gap-2'>
-          {tags.map((tag) => (
-            <p
-              key={`${name}-${tag.name}`}
-              className='text-[14px] text-accent-light'
-            >
-              #{tag.name}
-            </p>
-          ))}
-        </div>
-      </Tilt>
-    </motion.div>
+    <Card
+      {...(url && { href: url, target: '_blank', rel: 'noopener noreferrer' })}
+      className="group bg-tertiary p-4 rounded-2xl text-left"
+    >
+      <img
+        loading="lazy"
+        src={image}
+        alt=""
+        className="w-full aspect-[8/5] rounded-xl object-cover grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0 group-active:grayscale-0 transition-[filter] duration-300 motion-reduce:transition-none"
+      />
+      <h4 className="mt-5 font-bold text-xl">
+        {name} {url && <span aria-hidden="true" className="text-accent-light">↗</span>}
+      </h4>
+      <p className="mt-2 text-secondary text-sm leading-6">{description}</p>
+      {tags && <p className="mt-4 text-sm text-accent-light">{tags.join(' · ')}</p>}
+    </Card>
   );
-};
+}
 
-const Works = () => {
+function Works() {
   return (
     <>
-      <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} `}>My work</p>
-        <h2 className={`${styles.sectionHeadText}`}>Projects.</h2>
-      </motion.div>
-
-      <div className='w-full flex justify-center'>
-        <motion.p
-          variants={fadeIn('', '', 0.1, 1)}
-          className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
-        >
-          Following projects showcases my skills and experience through
-          real-world examples of my work.
-        </motion.p>
-      </div>
-
-      <div className='mt-20 flex flex-wrap justify-center gap-7'>
-        {projects.map((project, index) => (
-          <ProjectCard key={`project-${index}`} index={index} {...project} />
-        ))}
-      </div>
+      <p className={styles.sectionSubText}>My work</p>
+      <h2 className={styles.sectionHeadText}>Projects.</h2>
+      {[
+        ['Personal Projects', personalProjects],
+        ['Projects I Contributed To', contributions],
+      ].map(([heading, projects]) => (
+        <div key={heading} className="mt-12">
+          <h3 className="text-2xl font-semibold mb-6">{heading}</h3>
+          <div className="grid gap-6 md:grid-cols-3">
+            {projects.map(project => <ProjectCard key={project.name} {...project} />)}
+          </div>
+        </div>
+      ))}
     </>
   );
-};
+}
 
-export default SectionWrapper(Works, '');
+export default SectionWrapper(Works, 'projects');

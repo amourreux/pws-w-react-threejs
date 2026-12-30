@@ -1,63 +1,80 @@
-import React from 'react';
-import { Tilt } from 'react-tilt';
-import { motion } from 'framer-motion';
-
+import { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faCode, faDesktop, faServer, faMobileScreen, faGamepad,
+  faPalette, faPencil, faPaintBrush, faMonument, faMedal, faPersonSwimming,
+  faBicycle, faPersonRunning,
+} from '@fortawesome/free-solid-svg-icons';
 import { styles } from '../styles';
-import { services } from '../constants';
 import { SectionWrapper } from '../hoc';
-import { fadeIn, textVariant } from '../utils/motion';
+import './About.css';
 
-const ServiceCard = ({ index, title, icon }) => (
-  <Tilt className='xs:w-[250px] w-full'>
-    <motion.div
-      variants={fadeIn('right', 'spring', index * 0.5, 0.75)}
-      className='w-full orange-border p-[1px] rounded-[20px] shadow-card'
+const roles = [
+  {
+    title: 'Full Stack Developer', icon: faCode,
+    parts: [['Frontend', faDesktop], ['Backend', faServer], ['Mobile', faMobileScreen]],
+  },
+  {
+    title: 'Game Designer', icon: faGamepad, badge: '3 Game Projects',
+  },
+  {
+    title: 'Artist', icon: faPalette, badge: '1st Place · Art Competition',
+    parts: [['Pencil Drawing', faPencil], ['Watercolor', faPaintBrush], ['Sculpture', faMonument]],
+  },
+  {
+    title: 'Triathlete', icon: faMedal, badge: '2× Half Ironman Finisher',
+    parts: [['Swim', faPersonSwimming], ['Cycle', faBicycle], ['Run', faPersonRunning]],
+  },
+];
+
+function RoleCard({ title, icon, parts, badge }) {
+  const [open, setOpen] = useState(false);
+  const face = (
+    <span className="role-face">
+      <FontAwesomeIcon icon={icon} size="3x" />
+      <span>{title}</span>
+      {badge && <small>{badge}</small>}
+    </span>
+  );
+
+  if (!parts) return <div className="role-card">{face}</div>;
+
+  return (
+    <button
+      type="button"
+      className="role-card"
+      aria-expanded={open}
+      aria-label={[title, badge, ...(open ? parts.map(([label]) => label) : [])].filter(Boolean).join(', ')}
+      onPointerEnter={event => event.pointerType === 'mouse' && setOpen(true)}
+      onPointerLeave={event => event.pointerType === 'mouse' && setOpen(false)}
+      onClick={event => setOpen(event.nativeEvent.pointerType === 'mouse' && event.detail ? true : !open)}
+      onBlur={() => setOpen(false)}
+      onKeyDown={event => event.key === 'Escape' && setOpen(false)}
     >
-      <div
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className='bg-tertiary rounded-[20px] py-5 px-6 min-h-[280px] flex justify-evenly items-center flex-col'
-      >
-        <img
-          src={icon}
-          alt=''
-          className='w-24 h-24 object-contain'
-        />
+      {face}
+      <span className="role-parts">
+        {parts.map(([label, symbol]) => (
+          <span key={label}><FontAwesomeIcon icon={symbol} />{label}</span>
+        ))}
+      </span>
+    </button>
+  );
+}
 
-        <h3 className='text-white text-[20px] font-bold text-center min-h-[60px] flex items-center'>
-          {title}
-        </h3>
-      </div>
-    </motion.div>
-  </Tilt>
-);
-
-const About = () => {
+function About() {
   return (
     <>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>Overview.</h2>
-      </motion.div>
-
-      <motion.p
-        variants={fadeIn('', '', 0.1, 1)}
-        className='mt-4 mx-auto text-secondary text-[17px] max-w-2xl leading-[30px]'
-      >
-        I build web and mobile apps, from user interfaces to APIs and databases.
-        I also create 3D models and mobile games.
-      </motion.p>
-
-      <div className='mt-20 flex flex-wrap justify-center gap-10'>
-        {services.map((service, index) => (
-          <ServiceCard key={service.title} index={index} {...service} />
-        ))}
+      <p className={styles.sectionSubText}>Introduction</p>
+      <h2 className={styles.sectionHeadText}>Overview.</h2>
+      <p className="mt-4 mx-auto text-secondary text-[17px] max-w-2xl leading-[30px]">
+        I build web and mobile apps and design games. Away from the screen,
+        I draw, paint, sculpt and train for triathlons.
+      </p>
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {roles.map(role => <RoleCard key={role.title} {...role} />)}
       </div>
     </>
   );
-};
+}
 
 export default SectionWrapper(About, 'about');

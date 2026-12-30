@@ -30,7 +30,7 @@ const SocialsSection = () => (
     <div className={`bg-tertiary rounded-2xl ${styles.padding} min-h-[300px]`}>
       <motion.div variants={textVariant()}>
         <p className={styles.sectionSubText}>
-          Other than software who are you may ask?
+          Find me online
         </p>
         <h2 className={styles.sectionHeadText}>Social Profiles.</h2>
       </motion.div>

@@ -1,0 +1,51 @@
+.role-card {
+  position: relative;
+  height: 250px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+.role-face, .role-parts {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.role-face, .role-parts > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid #ff792c66;
+  border-radius: 20px;
+  transition: transform .32s ease, opacity .22s ease;
+}
+.role-card svg { color: var(--accent-light); }
+.role-face { font-size: 20px; gap: 22px; padding: 56px 16px 20px; text-wrap: balance; }
+.role-face small {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 16px);
+  font-size: 12px;
+  color: var(--accent-light);
+  background: #ff792c18;
+  border-radius: 20px;
+  padding: 5px 12px;
+}
+.role-parts > span {
+  flex: 1;
+  gap: 12px;
+  opacity: 0;
+  transform: scale(.85);
+}
+.role-parts > span:first-child { transform: translateY(70%) scale(.85); }
+.role-parts > span:last-child { transform: translateY(-70%) scale(.85); }
+.role-card[aria-expanded=true] .role-face { opacity: 0; transform: scale(.85); }
+.role-card[aria-expanded=true] .role-parts > span { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .role-face, .role-parts > span { transition: none; }
+}
