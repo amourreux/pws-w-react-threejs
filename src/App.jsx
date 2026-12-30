@@ -1,6 +1,7 @@
 import ParticleField from './components/ParticleField';
 import DigitalOrange from './components/canvas/DigitalOrange';
 import { BrowserRouter } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import {
   About,
   Experience,
@@ -28,6 +29,7 @@ const App = () => {
           </p>
         </footer>
       </div>
+      <Analytics />
     </BrowserRouter>
   );
 };
