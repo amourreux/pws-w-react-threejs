@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { styles } from '../styles';
 import { SectionWrapper } from '../hoc';
@@ -7,10 +6,12 @@ import { socials } from '../constants';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const SocialCard = ({ index, link, name, icon }) => (
-  <motion.div
+  <motion.a
+    href={link}
+    target='_blank'
+    rel='noopener noreferrer'
     variants={fadeIn('', 'spring', index * 0.5, 0.75)}
     className='bg-black-200 p-10 rounded-3xl xs:w-[320px] w-full cursor-pointer'
-    onClick={() => window.open(link, '_blank')}
   >
     <div className='mt-1 '>
       <div className='flex justify-center items-center gap-4'>
@@ -22,7 +23,7 @@ const SocialCard = ({ index, link, name, icon }) => (
         <FontAwesomeIcon className="text-accent-light" size='2x' icon={icon} />
       </div>
     </div>
-  </motion.div>
+  </motion.a>
 );
 
 const SocialsSection = () => (

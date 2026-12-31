@@ -7,7 +7,7 @@ const StarWrapper = (Component, idName) =>
     return (
       <motion.section
         variants={staggerContainer()}
-        initial='hidden'
+        initial={false}
         whileInView='show'
         viewport={{ once: true, amount: 0.05 }}
         className={`${styles.padding} max-w-7xl mx-auto text-center relative z-0`}

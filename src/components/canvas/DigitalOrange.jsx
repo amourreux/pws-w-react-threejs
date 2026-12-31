@@ -175,7 +175,7 @@ export default function DigitalOrange() {
   }
 
   return (
-    <div ref={container} className="orange-art"
+    <div ref={container} className="orange-interaction absolute inset-0"
       role={reduced ? undefined : 'button'} tabIndex={reduced ? undefined : 0}
       aria-label={reduced ? undefined : 'Burst the orange into particles'}
       onClick={explode}
