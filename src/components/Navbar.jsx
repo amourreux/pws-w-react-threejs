@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { styles } from '../styles';
 import { navLinks } from '../constants';
 import { logo, menu, close } from '../assets';
@@ -33,10 +32,15 @@ const Navbar = () => {
       }`}
     >
       <div className='w-full flex justify-center gap-8 lg:gap-16 items-center max-w-7xl mx-auto'>
-        <Link
-          to='/'
+        <a
+          href='/'
           className='flex items-center gap-2'
-          onClick={() => {
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || window.location.pathname !== '/') return;
+            event.preventDefault();
+            if (window.location.hash || window.location.search) {
+              window.history.pushState(null, '', '/');
+            }
             setActive('');
             window.scrollTo(0, 0);
           }}
@@ -50,7 +54,7 @@ const Navbar = () => {
             Emre Portakal&nbsp;
             <span className='lg:block hidden'> | Computer Engineer</span>
           </p>
-        </Link>
+        </a>
 
         <ul className='list-none hidden sm:flex flex-row gap-10'>
           {navLinks.map((nav) => (

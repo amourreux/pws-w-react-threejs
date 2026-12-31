@@ -1,36 +1,36 @@
+import { lazy } from 'react';
 import ParticleField from './components/ParticleField';
-import DigitalOrange from './components/canvas/DigitalOrange';
-import { BrowserRouter } from 'react-router-dom';
-import { Analytics } from '@vercel/analytics/react';
-import {
-  About,
-  Experience,
-  Hero,
-  Navbar,
-  Works,
-  SocialSection,
-} from './components';
+import About from './components/About';
+import Experience from './components/Experience';
+import Hero from './components/Hero';
+import Navbar from './components/Navbar';
+import SocialSection from './components/Social';
+import Works from './components/Works';
+import ViewportScene from './components/canvas/ViewportScene';
+
+const DigitalOrange = lazy(() => import('./components/canvas/DigitalOrange'));
 
 const App = () => {
   return (
-    <BrowserRouter>
-      <div className='relative z-0 bg-primary'>
-        <ParticleField />
-        <Navbar />
+    <div className='relative z-0 bg-primary'>
+      <ParticleField />
+      <Navbar />
+      <main>
         <Hero />
         <About />
         <Works />
         <Experience />
         <SocialSection />
-        <footer className="mx-auto max-w-lg">
+      </main>
+      <footer className="mx-auto max-w-lg">
+        <ViewportScene>
           <DigitalOrange />
-          <p className="px-4 py-6 text-center text-sm text-secondary">
-            © {new Date().getFullYear()} Emre Portakal. All rights reserved.
-          </p>
-        </footer>
-      </div>
-      <Analytics />
-    </BrowserRouter>
+        </ViewportScene>
+        <p className="px-4 py-6 text-center text-sm text-secondary" suppressHydrationWarning>
+          © {new Date().getFullYear()} Emre Portakal. All rights reserved.
+        </p>
+      </footer>
+    </div>
   );
 };
 
