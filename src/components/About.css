@@ -22,7 +22,8 @@
   transition: transform .32s ease, opacity .22s ease;
 }
 .role-card svg { color: var(--accent-light); }
-.role-face { font-size: 20px; gap: 22px; padding: 56px 16px 20px; text-wrap: balance; }
+.role-face { font-size: 20px; gap: 22px; padding: 56px 16px 20px; }
+.role-face > span { display: flex; align-items: center; min-height: 3em; }
 .role-face small {
   position: absolute;
   top: 14px;
