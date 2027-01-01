@@ -7,15 +7,17 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { styles } from '../styles';
 import { SectionWrapper } from '../hoc';
+import { currentRole, gameProjects } from '../constants';
 import './About.css';
 
 const roles = [
   {
-    title: 'Full Stack Developer', icon: faCode,
+    title: currentRole, icon: faCode,
     parts: [['Frontend', faDesktop], ['Backend', faServer], ['Mobile', faMobileScreen]],
   },
   {
-    title: 'Game Designer', icon: faGamepad, badge: '3 Game Projects',
+    title: 'Game Designer', icon: faGamepad,
+    badge: `${gameProjects.length} Game Project${gameProjects.length === 1 ? '' : 's'}`,
   },
   {
     title: 'Artist', icon: faPalette, badge: '1st Place · Art Competition',

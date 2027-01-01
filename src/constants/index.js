@@ -14,6 +14,8 @@ import {
 } from '../assets';
 import { faGithub, faInstagram, faFacebook, faStackOverflow, faStrava, faLinkedin, faYoutube,faGoodreads } from "@fortawesome/free-brands-svg-icons";
 
+export const currentRole = 'Staff Full Stack Engineer';
+
 export const navLinks = [
   {
     id: 'about',
@@ -31,7 +33,7 @@ export const navLinks = [
 
 const experiences = [
   {
-    title: 'Staff Software Engineer',
+    title: currentRole,
     company_name: 'Commencis',
     icon: logo_commencis,
     iconBg: '#fff',
@@ -188,7 +190,7 @@ const socials = [
   }
 ];
 
-export const personalProjects = [
+export const gameProjects = [
   {
     name: 'Others Within',
     description: 'A black-and-white puzzle platformer about staying close to someone without losing yourself.',

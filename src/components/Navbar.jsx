@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { styles } from '../styles';
-import { navLinks } from '../constants';
+import { currentRole, navLinks } from '../constants';
 import { logo, menu, close } from '../assets';
 
 const Navbar = () => {
@@ -52,7 +52,7 @@ const Navbar = () => {
           />
           <p className='text-white text-[18px] font-bold cursor-pointer flex '>
             Emre Portakal&nbsp;
-            <span className='lg:block hidden'> | Computer Engineer</span>
+            <span className='lg:block hidden'> | {currentRole}</span>
           </p>
         </a>
 
